@@ -72,21 +72,26 @@ import Oracle
         var captured = false
         for _ in 0..<20_000 {
             dynamics.step(&state)
-            if state.radius < Constants.captureRadius.value { captured = true; break }
+            if ParticleDynamics.removed(state) { captured = true; break }
         }
         #expect(captured)
     }
 
-    @Test func tunnelingThroughTheCaptureSphereCounts() {
-        // One step from (3, 0.1, 0) straight through the origin region to
-        // the far side never has an endpoint inside the capture radius.
-        let before = SIMD3(3.0, 0.1, 0.0)
-        let after = ParticleState(position: SIMD3(-3.0, 0.1, 0.0), velocity: SIMD3(-60.0, 0.0, 0.0))
-        #expect(ParticleDynamics.removed(before: before, after: after))
-        let grazing = ParticleState(position: SIMD3(2.5, 2.5, 0.0), velocity: SIMD3(0.5, 0.0, 0.0))
-        #expect(!ParticleDynamics.removed(before: SIMD3(2.6, 2.4, 0.0), after: grazing))
-        let runaway = ParticleState(position: SIMD3(10.0, 0.0, 0.0), velocity: SIMD3(40.0, 0.0, 0.0))
-        #expect(ParticleDynamics.removed(before: SIMD3(9.0, 0.0, 0.0), after: runaway))
+    @Test func noStepCarriesAPlungeNearThePole() {
+        let potential = Potential.paczynskiWiita
+        let dynamics = ParticleDynamics(potential: potential)
+        for nudge in [0.3, 0.6, 0.9, 0.99] {
+            var state = DiskModel.circularOrbit(radius: 5.0, azimuth: 0.0, potential: potential)
+            state.velocity *= nudge
+            var steps = 0
+            while !ParticleDynamics.removed(state) && steps < 20_000 {
+                dynamics.step(&state)
+                steps += 1
+            }
+            #expect(state.radius < Constants.gasCaptureRadius.value)
+            #expect(state.radius > Constants.schwarzschildRadius.value + 0.2)
+            #expect(state.speed < 2.5)
+        }
     }
 
     @Test func orbitOutsideIscoSurvivesTheSameNudge() {

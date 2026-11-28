@@ -88,7 +88,12 @@ public enum Constants {
     public static let captureRadius = Constant<Double>(
         "R_CAPTURE", 2.02,
         source: design,
-        note: "Rays and particles terminate here, one percent above the horizon, so single precision arithmetic never evaluates the metric at r = 2.")
+        note: "Rays terminate here, one percent above the horizon, so single precision arithmetic never evaluates the metric at r = 2.")
+
+    public static let gasCaptureRadius = Constant<Double>(
+        "R_GAS_CAPTURE", 2.5,
+        source: design,
+        note: "Particles are removed inside this radius, the smallest the fixed timestep resolves: the free fall time (r - 2)^1.5 is 0.35 there, and one step moves a particle at most 0.24, under half the 0.5 left to the pole of the potential.")
 
     public static let kerrCaptureMargin = Constant<Double>(
         "KERR_CAPTURE_MARGIN", 0.05,
@@ -136,11 +141,6 @@ public enum Constants {
         "DRAG_ALPHA", 0.003,
         source: design,
         note: "Velocity space drag rate as a fraction of the local circular angular frequency; stands in for viscosity and drives the inward spiral.")
-
-    public static let plungeSpeedLimit = Constant<Double>(
-        "PLUNGE_SPEED_LIMIT", 12.0,
-        source: design,
-        note: "No bound orbit in the Paczynski and Wiita potential moves faster than free fall from rest at infinity to the capture radius, sqrt(2 / (R_CAPTURE - 2)) = 10; anything beyond this margin is a particle the integrator kicked across the capture sphere in one step, and it is treated as captured.")
 
     public static let feedVelocityDispersion = Constant<Double>(
         "FEED_VELOCITY_DISPERSION", 0.02,
@@ -326,8 +326,8 @@ public enum Constants {
     /// Every constant, in the order they appear in the generated header.
     public static let all: [any ConstantEntry] = [
         schwarzschildRadius, photonSphere, isco, marginallyBound, criticalImpactParameter, weakDeflectionCoefficient,
-        captureRadius, kerrCaptureMargin, escapeRadius, diskOuterRadius, feedInnerRadius, diskSlabHalfHeight, volumeHalfExtent,
-        simulationTimestep, simulationSubsteps, dragAlpha, plungeSpeedLimit, feedVelocityDispersion, diskAspectRatio,
+        captureRadius, gasCaptureRadius, kerrCaptureMargin, escapeRadius, diskOuterRadius, feedInnerRadius, diskSlabHalfHeight, volumeHalfExtent,
+        simulationTimestep, simulationSubsteps, dragAlpha, feedVelocityDispersion, diskAspectRatio,
         peakTemperature, zeroTorqueFloor, cicCorners, blackbodyMinTemperature, blackbodyMaxTemperature, blackbodyTableSize,
         stepCapInteractive, stepCapStill, stepRadiusFactor, stepMin, stepMax,
         emptyStepFactorInteractive, emptyStepMaxInteractive, emptyStepFactorStill, emptyStepMaxStill,

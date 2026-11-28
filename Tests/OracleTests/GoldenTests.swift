@@ -47,9 +47,8 @@ enum Goldens {
         var respawns = [UInt32](repeating: 0, count: Int(count))
         for _ in 0..<Int(golden.parameter("settlingSteps")) {
             for i in 0..<Int(count) {
-                let before = particles[i].position
                 dynamics.step(&particles[i])
-                if ParticleDynamics.removed(before: before, after: particles[i]) {
+                if ParticleDynamics.removed(particles[i]) {
                     respawns[i] += 1
                     particles[i] = DiskModel.spawn(index: UInt32(i), event: respawns[i], seed: seed, inverseCdf: table, potential: potential)
                 }
