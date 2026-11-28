@@ -27,9 +27,13 @@
 // Source: Einstein, A., 1916. Die Grundlage der allgemeinen Relativitatstheorie. Annalen der Physik 49, 769. Weinberg, S., 1972. Gravitation and Cosmology. Wiley, ch. 8.
 #define WEAK_DEFLECTION_COEFFICIENT (4.0f)
 
-// Rays and particles terminate here, one percent above the horizon, so single precision arithmetic never evaluates the metric at r = 2.
+// Rays terminate here, one percent above the horizon, so single precision arithmetic never evaluates the metric at r = 2.
 // Source: gargantua design choice, see note.
 #define R_CAPTURE (2.02f)
+
+// Particles are removed inside this radius, the smallest the fixed timestep resolves: the free fall time (r - 2)^1.5 is 0.35 there, and one step moves a particle at most 0.24, under half the 0.5 left to the pole of the potential.
+// Source: gargantua design choice, see note.
+#define R_GAS_CAPTURE (2.5f)
 
 // Kerr rays terminate this far above the outer horizon, where Boyer and Lindquist momenta steepen as one over Delta; wider than the Schwarzschild margin because the coordinates, unlike Eddington and Finkelstein, are singular there.
 // Source: gargantua design choice, see note.
@@ -66,10 +70,6 @@
 // Velocity space drag rate as a fraction of the local circular angular frequency; stands in for viscosity and drives the inward spiral.
 // Source: gargantua design choice, see note.
 #define DRAG_ALPHA (0.003f)
-
-// No bound orbit in the Paczynski and Wiita potential moves faster than free fall from rest at infinity to the capture radius, sqrt(2 / (R_CAPTURE - 2)) = 10; anything beyond this margin is a particle the integrator kicked across the capture sphere in one step, and it is treated as captured.
-// Source: gargantua design choice, see note.
-#define PLUNGE_SPEED_LIMIT (12.0f)
 
 // Gaussian velocity dispersion per component as a fraction of the local circular speed, applied at seeding and respawn.
 // Source: gargantua design choice, see note.
