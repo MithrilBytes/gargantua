@@ -124,8 +124,8 @@ about 15 ms; a baked frame walks in about 6.5 ms. Bench reports are in
 
 GPU integration is fp32. A 4096 step ray drifts about 2.3e-6 relative;
 the double precision oracle drifts 2e-7 under the same step policy.
-Interactive rays passing near the hole hit the 256 step cap, about a
-fifth of the default view; the hud shows the count.
+Interactive rays passing near the hole hit the 256 step cap, a few
+percent of the default view; the hud shows the count.
 
 The disk model is particles with drag. Pressure, magnetic fields and
 turbulence are absent. Lensing applies to the volume rather than to
